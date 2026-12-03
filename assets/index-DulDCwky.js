@@ -71,8 +71,8 @@ vec2 toP(vec2 uv) {
 float blob(vec2 p, vec2 c, float r, float seed) {
   vec2 d = p - c;
   float a = atan(d.y, d.x);
-  float wob = 0.09 * sin(a * 3.0 + u_time * 0.35 + seed)
-            + 0.05 * sin(a * 5.0 - u_time * 0.27 + seed * 1.7);
+  float wob = 0.09 * sin(a * 3.0 + u_time * 0.48 + seed)
+            + 0.05 * sin(a * 5.0 - u_time * 0.38 + seed * 1.7);
   float dist = length(d) / (r * (1.0 + wob));
   return exp(-dist * dist * 2.0);
 }
@@ -82,11 +82,11 @@ void main() {
   vec2 p = toP(uv);
   vec2 m = toP(u_mouse);
 
-  vec2 c1 = vec2(-1.05 + 0.22 * sin(u_time * 0.17), 0.48 + 0.18 * cos(u_time * 0.21));
-  vec2 c2 = vec2(1.00 + 0.20 * cos(u_time * 0.13), -0.38 + 0.20 * sin(u_time * 0.19));
+  vec2 c1 = vec2(-1.05 + 0.22 * sin(u_time * 0.25), 0.48 + 0.18 * cos(u_time * 0.31));
+  vec2 c2 = vec2(1.00 + 0.20 * cos(u_time * 0.20), -0.38 + 0.20 * sin(u_time * 0.28));
 
-  float diffuse1 = 0.5 + 0.5 * sin(u_time * 0.23 + 0.6);
-  float diffuse2 = 0.5 + 0.5 * sin(u_time * 0.19 + 2.2);
+  float diffuse1 = 0.5 + 0.5 * sin(u_time * 0.32 + 0.6);
+  float diffuse2 = 0.5 + 0.5 * sin(u_time * 0.27 + 2.2);
   float r1 = 0.62 * (1.0 + 0.30 * diffuse1);
   float r2 = 0.58 * (1.0 + 0.26 * diffuse2);
   float g1 = blob(p, c1, r1, 0.0) + 0.32 * blob(p, c1, r1 * 1.55, 0.0) * diffuse1;
